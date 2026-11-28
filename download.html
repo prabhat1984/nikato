@@ -17,7 +17,7 @@
   <header class="page-header text-center">
     <div class="container">
       <h1 class="fw-bold mb-2">Download Nikato</h1>
-      <p class="text-white-50 col-lg-6 mx-auto">Scan the QR code with your phone camera to install the app.</p>
+      <p class="text-white-50 col-lg-6 mx-auto">Scan the QR code, choose your app, and download the installer.</p>
     </div>
   </header>
 
@@ -44,19 +44,79 @@
           <h2 class="fw-bold mb-4">Install in 4 easy steps</h2>
           <div class="row g-3" id="install-steps"></div>
 
-          <div class="alert alert-light border mt-4 mb-0 small">
-            <i class="bi bi-info-circle me-1 brand-text"></i>
-            Direct link not working?
-            <span class="text-break">
-              Set your app's download URL in <code>js/config.js</code> (field
-              <code>APP_DOWNLOAD_URL</code>) — until then the QR encodes this page itself.
-            </span>
+          <div class="row g-3 mt-3">
+            <div class="col-sm-6">
+              <button type="button" class="btn btn-brand w-100" data-download-role="customer">
+                <i class="bi bi-person me-1"></i> Customer app
+              </button>
+            </div>
+            <div class="col-sm-6">
+              <button type="button" class="btn btn-outline-brand w-100" data-download-role="shopkeeper">
+                <i class="bi bi-shop me-1"></i> Shopkeeper app
+              </button>
+            </div>
+          </div>
+          <div class="alert alert-light border mt-3 mb-0 small">
+            <i class="bi bi-shield-check me-1 brand-text"></i>
+            The form explains the contact and basic device/browser details collected before the download.
           </div>
         </div>
 
       </div>
     </div>
   </section>
+
+  <div class="modal fade" id="downloadLeadModal" tabindex="-1" aria-labelledby="downloadLeadTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold" id="downloadLeadTitle">Get the Nikato app</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-secondary">
+            Tell us how you will use Nikato. We collect your contact details and basic browser/device
+            information to provide the right app and help with installation. We do not request GPS,
+            contacts, or a device identifier. Details are kept for up to 90 days; see our
+            <a href="privacy.html">Privacy Policy</a>.
+          </p>
+          <form id="downloadLeadForm">
+            <div class="mb-3">
+              <label for="leadName" class="form-label">Name</label>
+              <input id="leadName" name="name" class="form-control" autocomplete="name" maxlength="255" required>
+            </div>
+            <div class="mb-3">
+              <label for="leadEmail" class="form-label">Email</label>
+              <input id="leadEmail" name="email" type="email" class="form-control" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="mb-3">
+              <label for="leadPhone" class="form-label">Mobile number</label>
+              <input id="leadPhone" name="phone" type="tel" class="form-control" autocomplete="tel"
+                     inputmode="tel" pattern="(?:\+|[0-9]|\s|\(|\)|\.|-){8,20}" maxlength="20" required>
+            </div>
+            <div class="mb-3">
+              <label for="leadUserType" class="form-label">I am a</label>
+              <select id="leadUserType" name="user_type" class="form-select" required>
+                <option value="" selected disabled>Choose customer or shopkeeper</option>
+                <option value="customer">Customer</option>
+                <option value="shopkeeper">Shopkeeper</option>
+              </select>
+            </div>
+            <div class="form-check mb-3">
+              <input id="leadConsent" name="consent" type="checkbox" class="form-check-input" required>
+              <label for="leadConsent" class="form-check-label small">
+                I agree to Nikato collecting and storing the details described above for up to 90 days.
+              </label>
+            </div>
+            <p id="downloadLeadStatus" class="small mb-3" role="status" aria-live="polite"></p>
+            <button id="downloadLeadSubmit" type="submit" class="btn btn-brand w-100">
+              Agree and continue to download
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- What's inside -->
   <section class="py-5 bg-white">

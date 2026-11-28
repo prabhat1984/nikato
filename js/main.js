@@ -81,7 +81,10 @@ function renderLayout() {
         <hr class="border-secondary my-4">
         <div class="d-flex flex-column flex-md-row justify-content-between small text-white-50">
           <span>© ${year} Nikato. All rights reserved.</span>
-          <a href="terms.html" class="text-white-50 text-decoration-none mt-2 mt-md-0">Terms &amp; Conditions</a>
+          <div class="d-flex gap-3 mt-2 mt-md-0">
+            <a href="privacy.html" class="text-white-50 text-decoration-none">Privacy Policy</a>
+            <a href="terms.html" class="text-white-50 text-decoration-none">Terms &amp; Conditions</a>
+          </div>
         </div>
       </div>
     </footer>`;
